@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as s from '../solutions.js';
+test('two sum supports duplicates and missing solution',()=>{assert.deepEqual(s.twoSum([3,3],6),[0,1]);assert.equal(s.twoSum([1,2],9),null);});
+test('balanced brackets ignores other characters',()=>{assert.equal(s.balancedBrackets('a([])'),true);assert.equal(s.balancedBrackets('([)]'),false);assert.equal(s.balancedBrackets('('),false);});
+test('sliding window counts Unicode code points',()=>{assert.equal(s.longestUniqueWindow('abba'),2);assert.equal(s.longestUniqueWindow('🙂a🙂b'),3);assert.equal(s.longestUniqueWindow(''),0);});
+test('merge intervals keeps input unchanged',()=>{const input=[[5,8],[1,3],[3,6],[10,10]];assert.deepEqual(s.mergeIntervals(input),[[1,8],[10,10]]);assert.deepEqual(input,[[5,8],[1,3],[3,6],[10,10]]);assert.throws(()=>s.mergeIntervals([[4,1]]));});
+test('BFS finds shortest route or null',()=>{const g=new Map([['A',['B','C']],['B',['D']],['C',[]],['D',['A']],['E',[]]]);assert.deepEqual(s.shortestPath(g,'A','D'),['A','B','D']);assert.equal(s.shortestPath(g,'A','E'),null);});
+test('LRU evicts least recently used entry',()=>{const c=new s.LRUCache(2);c.set('a',1).set('b',2);assert.equal(c.get('a'),1);c.set('c',3);assert.equal(c.get('b'),undefined);assert.equal(c.get('c'),3);assert.throws(()=>new s.LRUCache(0));});
+test('integer amounts group including refunds',()=>{assert.deepEqual([...s.groupTransactions([{category:'sales',amount_cents:100},{category:'sales',amount_cents:-20},{category:'fees',amount_cents:5}])],[['sales',80],['fees',5]]);assert.throws(()=>s.groupTransactions([{category:'x',amount_cents:1.1}]));});
+test('async pool caps work and preserves output order',async()=>{let active=0,maximum=0;const results=await s.mapWithConcurrency([20,5,15,1],2,async value=>{active++;maximum=Math.max(maximum,active);await new Promise(r=>setTimeout(r,value));active--;return value*2;});assert.equal(maximum,2);assert.deepEqual(results,[40,10,30,2]);await assert.rejects(s.mapWithConcurrency([1],1,async()=>{throw Error('failed');}));});
+test('pagination handles final and empty pages',()=>{assert.deepEqual(s.paginate([1,2,3],2,2),{items:[3],total:3,page:2,limit:2,pages:2});assert.deepEqual(s.paginate([],1,5).items,[]);assert.throws(()=>s.paginate([],0,1));});
+test('dependency ordering detects cycles',()=>{const g=new Map([['schema',['api']],['api',['ui']],['ui',[]]]);assert.deepEqual(s.topologicalSort(g),['schema','api','ui']);assert.throws(()=>s.topologicalSort(new Map([['a',['b']],['b',['a']]])),/Cycle/);});

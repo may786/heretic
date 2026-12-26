@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+test('SQL aggregates exclude cancelled sales and retain empty customers',()=>{
+  const db=new DatabaseSync(':memory:');
+  db.exec(`CREATE TABLE customers(id INTEGER,name TEXT);
+  CREATE TABLE orders(id INTEGER,customer_id INTEGER,total_cents INTEGER,status TEXT);
+  CREATE TABLE products(id INTEGER,category TEXT);
+  CREATE TABLE order_lines(order_id INTEGER,product_id INTEGER,quantity INTEGER,unit_price_cents INTEGER);
+  INSERT INTO customers VALUES(1,'A'),(2,'B'),(3,'C');
+  INSERT INTO orders VALUES(1,1,1000,'paid'),(2,2,500,'cancelled');
+  INSERT INTO products VALUES(1,'hardware'),(2,'hardware'),(3,'hardware');
+  INSERT INTO order_lines VALUES(1,1,2,500),(2,2,1,500);`);
+  const queries=readFileSync(new URL('../sql/analytics.sql',import.meta.url),'utf8').replace(/--[^\n]*/g,'').split(';').filter(s=>s.trim());
+  const revenue=db.prepare(queries[0]).all();
+  assert.deepEqual(revenue.map(r=>r.revenue_cents),[1000,0,0]);
+  const ranked=db.prepare(queries[1]).all();
+  assert.deepEqual(ranked.map(r=>r.id),[1,2]);assert.deepEqual(ranked.map(r=>r.cents),[1000,0]);
+  db.close();
+});
