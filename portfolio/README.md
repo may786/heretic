@@ -1,24 +1,37 @@
-# Full Stack Developer Portfolio
+# Full Stack Developer Portfolio | @may786
 
-Hands-on, AI-assisted portfolio practice with runnable apps, source code, tests, and interview exercises. Projects are independent of the rest of this repository.
+A collection of runnable, AI-assisted portfolio projects demonstrating frontend and backend development, databases, secure authentication, API design, and problem solving. Each project is independent of the rest of this repository.
 
-| Project | Stack | Features | Tests |
+## Featured projects
+
+| Project | Technology | What it demonstrates | Tests |
 | --- | --- | --- | --- |
-| [StockFlow POS](stockflow-pos/) | Node.js 24, SQLite, JavaScript | Inventory, stock alerts, sales, transactional checkout | 4 |
-| [IssueDesk](issue-desk/) | Python 3.12, SQLite, JavaScript | Ticket creation and status workflow, search, pagination, optimistic concurrency | 5 |
-| [Developer Challenges](developer-challenges/) | JavaScript, SQLite SQL | 10 algorithm and backend utility implementations, 2 SQL problems, additional exercises | 11 |
+| [StockFlow POS](stockflow-pos/) | Node.js, SQLite, JavaScript | Inventory, stock alerts, sales, transactional checkout | 4 |
+| [IssueDesk](issue-desk/) | Python, SQLite, JavaScript | Ticket creation and state transitions, search, pagination, optimistic concurrency | 5 |
+| [Secure Auth Lab](secure-auth-lab/) | TypeScript, Node.js, SQLite | Salted password hashing, sessions, CSRF protection, authorization, throttling | 6 |
+| [Bookwise Scheduler](bookwise-scheduler/) | Python, SQLite, JavaScript | Room reservations, atomic conflict detection, cancellation, date-based scheduling | 7 |
+| [Developer Challenges](developer-challenges/) | JavaScript, SQL | 10 algorithms and backend utilities, 2 SQL problems, additional exercises | 11 |
 
-## Quick start
-Read each project's README for setup. Run `npm start` in StockFlow, `python server.py` in IssueDesk, and `npm test` in Developer Challenges. Both apps are local development demos.
+**33 automated tests passed locally** using Node.js 24 and Python 3.12.
 
-## Test verification
-All 20 automated checks passed locally on Node.js 24 and Python 3.12. No production deployment or authentication is included.
+## Run locally
 
-## Practice plan
-- Run each project and trace a request from the browser to the database.
-- Extend StockFlow's checkout with idempotency and reporting.
-- Add roles, assignments and comments to IssueDesk.
-- Solve the additional coding challenges without consulting the implementations, then compare approaches.
-- Review security, database integrity and complexity trade-offs before technical interviews.
+- StockFlow POS: `npm start` (port 3000)
+- IssueDesk: `python server.py` (port 8000)
+- Secure Auth Lab: `npm start` (port 3002)
+- Bookwise Scheduler: `python server.py` (port 8001)
+- Developer Challenges: `npm test`
 
-These examples are learning artifacts, not a claim of independent professional or production experience.
+Run commands from the relevant project folder. These are local educational demos; do not deploy them publicly without production hardening. The authentication demo uses local HTTP and is not a production identity system.
+
+## Interview preparation
+
+- Trace an HTTP request from the UI to the service and its database.
+- Explain the checkout rollback, ticket version checks, and booking conflict transactions.
+- Discuss authentication vs authorization, password hashing, session expiry, CSRF and XSS.
+- Solve exercises without looking at the provided solutions, write tests and explain complexity.
+- Implement the extension exercises under each README.
+
+[Profile introduction](PROFILE_README.md) — ready to copy into the special profile repository `may786/may786` when it is created.
+
+These are AI-assisted learning artifacts. Review and extend them before discussing the projects in interviews. No claims of independent professional or production experience are made.
